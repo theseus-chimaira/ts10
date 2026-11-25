@@ -132,7 +132,7 @@ int p11_CmdShowMemory(void *dptr, int argc, char **argv)
 
 	printf("\nKernel, I/D-Space:\n\n");
 	for (idx = APR_KERNEL; idx < (APR_KERNEL + APR_NMODE); idx++)
-		printf("  APR %02o = %06o %06o, %s\n", idx, PAR(idx), PDR(idx));
+		printf("  APR %02o = %06o %06o\n", idx, PAR(idx), PDR(idx));
 
 	printf("\nSupervisor, I/D-Space:\n\n");
 	for (idx = APR_SUPER; idx < (APR_SUPER + APR_NMODE); idx++)

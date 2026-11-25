@@ -1,6 +1,8 @@
 CC = gcc
 LD = gcc
-CFLAGS = -g -O3 -c -DHAVE_SIGACTION -DDEBUG
+# The original emulator uses pre-C99 GNU external-inline semantics.
+# Keep its C dialect explicit on hosts whose compiler defaults to C23.
+CFLAGS = -std=gnu99 -fgnu89-inline -g -O3 -c -DHAVE_SIGACTION -DDEBUG
 #CFLAGS = -g -O3 -c
 #CFLAGS = -g -pg -O3 -c
 P10FLAGS = -DOPT_XADR #-DIDLE

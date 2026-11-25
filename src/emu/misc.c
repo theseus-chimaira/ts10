@@ -309,7 +309,7 @@ void Printf(cchar *Format, ...)
 	tmpBuffer[1023] = 0;
 	va_end(Args);
 
-	printf(tmpBuffer);
+	printf("%s", tmpBuffer);
 	if (emu_logFile >= 0)
 		write(emu_logFile, tmpBuffer, len);
 }

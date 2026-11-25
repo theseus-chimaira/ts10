@@ -46,7 +46,7 @@ static fd_set fdsWrite;
 
 static int sock_Error = NET_OK;
 
-extern void (*emu_IOTrap)();
+extern void (*emu_IOTrap)(void);
 
 // Default unconfigured functions for each new socket.
 SOCKTYPE SocketDefault;
@@ -484,9 +484,9 @@ void SockGetEtherAddr(char *ifName, uint8 *ethAddr)
 	close(eth);
 }
 
-// SIGIO Handler routine to process sockets.
+// Poll sockets from the emulator I/O trap.
 
-void SocketHandler(int sig)
+void SocketHandler(void)
 {
 	SOCKET *pSocket;
 	uchar  inBuffer[NET_MAXBUF+1];

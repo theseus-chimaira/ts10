@@ -205,7 +205,8 @@ void ka780_WriteRegister(register VAX_CPU *vax, int32 pReg, int32 data)
 
 	switch (pReg) {
 		case nKSP: // Kernel Stack Pointer
-			((PSL & PSL_IS) ? KSP : SP) = data;
+			if (PSL & PSL_IS) KSP = data;
+			else SP = data;
 			break;
 
 		case nESP: // Executive Stack Pointer
@@ -215,7 +216,8 @@ void ka780_WriteRegister(register VAX_CPU *vax, int32 pReg, int32 data)
 			break;
 
 		case nISP: // Interrupt Stack Pointer
-			((PSL & PSL_IS) ? SP : ISP) = data;
+			if (PSL & PSL_IS) SP = data;
+			else ISP = data;
 			break;
 
 		case nP0BR:

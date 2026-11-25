@@ -1935,7 +1935,7 @@ int rq_Info(MAP_DEVICE *map, int argc, char **argv)
 	printf("Interrupt Vector: %03X (%03o)\n", rq->intVector, rq->intVector);
 	printf("Ringbase Address: %06X (%08o)\n", rq->rbAddr, rq->rbAddr);
 	printf("Descriptors:      %d Command Slots, %d Response Slots\n\n",
-		&rq->cmdRing.szDesc, &rq->resRing.szDesc);
+		rq->cmdRing.szDesc, rq->resRing.szDesc);
 	printf("Status:           %s\n\n",
 		(rq->Flags & CFLG_POLL) ? "Polling in progress" : "Idle");
 

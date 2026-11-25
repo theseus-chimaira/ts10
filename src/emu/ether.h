@@ -55,3 +55,6 @@ struct EtherType {
 
 struct EtherDevice {
 };
+
+/* Format the six octets of an Ethernet MAC address. */
+char *eth_FormatAddress(const uint8 *mac, char *str);

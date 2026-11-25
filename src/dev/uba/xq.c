@@ -1113,7 +1113,7 @@ int xq_Info(MAP_DEVICE *map, int argc, char **argv)
 	for (idx = 0; idx < qna->nAddrs; idx++) {
 		uint8 *ethAddr = qna->ethAddr[idx];
 		printf("   %2d: %02X:%02X:%02X:%02X:%02X:%02X\n",
-			ethAddr[0], ethAddr[1], ethAddr[2],
+			idx, ethAddr[0], ethAddr[1], ethAddr[2],
 			ethAddr[3], ethAddr[4], ethAddr[5]);
 	}
 

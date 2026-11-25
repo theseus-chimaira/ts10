@@ -117,3 +117,7 @@ int     OpenDebug(char *);
 int     CloseDebug(void);
 void    PrintDump(uint32, uint8 *, uint32);
 #endif /* DEBUG */
+
+DBG_BREAK *dbg_CheckBreak(DBG_BRKSYS *brk, uint32 loc, uint32 sw);
+void DumpHistory(void);
+uint32 Parity(uint32 data, uint32 odd);

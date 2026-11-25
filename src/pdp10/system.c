@@ -164,7 +164,7 @@ int pdp10_LoadRimFile(char *rimFilename)
 	// Set PC to execute that program.
 	data36 = p10_pRead(0120, 0);
 	PC = RH(data36);
-	printf("RIM: Start Address: %06llo\n", PC);
+	printf("RIM: Start Address: %06o\n", (unsigned int)PC);
 
 	return EMU_OK;
 }
@@ -313,9 +313,9 @@ int pdp10_LoadExeFile(char *exefilename)
 	data36 = p10_pRead(0120, 0);
 
 	PC = RH(data36);
-	printf("Start Address: %06llo\n", PC);
+	printf("Start Address: %06o\n", (unsigned int)PC);
 #ifdef DEBUG
-//	dbg_Printf("EXE: Start Address: %06llo\n", PC);
+//	dbg_Printf("EXE: Start Address: %06o\n", (unsigned int)PC);
 #endif /* DEBUG */
 
 	// Try to build symbol tables.

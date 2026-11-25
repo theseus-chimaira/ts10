@@ -488,7 +488,7 @@ int36 KL10_GetMap(int36 vAddr, int mode)
 	if (KX10_Pager_On)
 		KL10_PageRefill(vAddr, &pAddr, mode | PTF_MAP);
 	else
-		KL10_pfWord = vAddr | (PFW_PHYSICAL << 18);
+		KL10_pfWord = vAddr | ((int36)PFW_PHYSICAL << 18);
 
 	return KL10_pfWord;
 }

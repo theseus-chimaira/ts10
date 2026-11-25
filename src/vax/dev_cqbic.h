@@ -144,3 +144,8 @@ struct cqDevice {
 	MAP_IO   *ioMap[IO_NREGS];
 	MAP_IO   *ioList;
 };
+
+/* KA650 Q22 bus operations. */
+void cq_ResetAll(CQ_DEVICE *cq);
+uint32 cq_ReadIO(CQ_DEVICE *cq, uint32 pAddr, uint32 size);
+void cq_WriteIO(CQ_DEVICE *cq, uint32 pAddr, uint32 data, uint32 size);

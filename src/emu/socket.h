@@ -159,7 +159,7 @@ void   SockGetEtherAddr(char *, uint8 *);
 int    SockSendPacket(SOCKET *, uint8 *, uint32);
 int    SockPrintf(SOCKET *, cchar *, ...);
 int    sock_ProcessTelnet(uchar *, int);
-void   SocketHandler(int);
+void   SocketHandler(void);
 void   sock_ShowList(void);
 
 #endif /* _SOCKET_H */

@@ -45,14 +45,14 @@ ETH_TYPE EtherTypes[] = {
 
 
 // Get Ethernet Address in Printable Format
-char *eth_FormatAddress(ETH_MAC *mac, char *str)
+char *eth_FormatAddress(const uint8 *mac, char *str)
 {
 	static char tmp[18];
 	char *p = str ? str : tmp;
-	uint8 *m = (uint8 *)mac;
+	const uint8 *m = mac;
 
 	sprintf(p, "%02X:%02X:%02X:%02X:%02X:%02X",
-		m[0], m[1], m[2], m[3], m[4], m[5], m[6]);
+		m[0], m[1], m[2], m[3], m[4], m[5]);
 
 	return p;
 }
@@ -64,10 +64,10 @@ void TraceEtherPacket(ETH_PACKET *pkt)
 	char srcAddr[18];
 	uint32 idxAddr, idx;
 
-	eth_FormatAddress((ETH_MAC *)&pkt->msg[0], dstAddr);
-	eth_FormatAddress((ETH_MAC *)&pkt->msg[6], srcAddr);
+	eth_FormatAddress(&pkt->msg[0], dstAddr);
+	eth_FormatAddress(&pkt->msg[6], srcAddr);
 	dbg_Printf("eth: %s to %s  Type: %04X Length: %d bytes\n",
-		dstAddr, srcAddr, &pkt->msg[12], pkt->len);
+		dstAddr, srcAddr, ((unsigned int)pkt->msg[12] << 8) | pkt->msg[13], pkt->len);
 
 	for (idxAddr = 0; idxAddr < pkt->len;) {
 		uchar outDump[80], outAscii[17];

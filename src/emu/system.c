@@ -353,7 +353,7 @@ int CmdCreate(void *dev, int argc, char **argv)
 			}
 		}
 	} else {
-		printf("%s: *** Can't create %s: (%s): %s\n",
+		printf("%s: *** Can't create %s: %s\n",
 			newMap->devName, newMap->keyName, strerror(errno));
 		DestroyDevice(newMap);
 	}

@@ -2276,7 +2276,7 @@ int tq_Info(MAP_DEVICE *map, int argc, char **argv)
 	printf("Interrupt Vector: %03X (%03o)\n", tq->intVector, tq->intVector);
 	printf("Ringbase Address: %06X (%08o)\n", tq->rbAddr, tq->rbAddr);
 	printf("Descriptors:      %d Command Slots, %d Response Slots\n\n",
-		&tq->cmdRing.szDesc, &tq->resRing.szDesc);
+		tq->cmdRing.szDesc, tq->resRing.szDesc);
 	printf("Status:           %s\n\n",
 		(tq->Flags & CFLG_POLL) ? "Polling in progress" : "Idle");
 

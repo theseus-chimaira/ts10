@@ -268,6 +268,8 @@ void vax_InitDisasm(void);
 
 // dev_cty.c
 VAX_CONSOLE *vax_ConsoleInit(VAX_CPU *);
+struct ioCallback;
+void vax_ConsoleInit2(VAX_CONSOLE *cty, struct ioCallback *cb);
 void vax_ConsoleCleanup(VAX_CONSOLE *);
 uint32 vax_ReadRXCS(VAX_CPU *);
 uint32 vax_ReadRXDB(VAX_CPU *);
@@ -279,8 +281,9 @@ void   vax_WriteTXCS(VAX_CPU *, uint32);
 void   vax_WriteTXDB(VAX_CPU *, uint32);
 
 // memory.c
+uint32 vax_SetMemory(VAX_CPU *vax, char *reqSize);
 int    vax_InitMemory(VAX_CPU *, int);
-int    vax_FreeMemory(VAX_CPU *);
+int    vax_ReleaseMemory(VAX_CPU *);
 int32  vax_ReadInst(register VAX_CPU *, int32);
 uint32 vax_ReadAligned(register VAX_CPU *, uint32, int32);
 uint32 vax_Read(register VAX_CPU *, uint32, int32, int32);
