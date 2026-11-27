@@ -86,7 +86,8 @@ int OpenDebug(char *fileName)
 int CloseDebug(void)
 {
 	if (debug) {
-		sock_Close(dbg_File);
+		if (dbg_File)
+			sock_Close(dbg_File);
 		fclose(debug);
 	}
 	debug    = NULL;

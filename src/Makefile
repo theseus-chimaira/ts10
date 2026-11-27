@@ -18,6 +18,8 @@ LIBVAX   = libvax.a
 TS10_LIBS = ${LIBTS10} ${LIBA2} ${LIBP10} ${LIBP11} \
 	${LIBVAX} ${LIBUBA} ${LIBMBA} ${LIBTS10}
 
+.PHONY: all ts10 clean
+
 all: ts10
 
 ts10:

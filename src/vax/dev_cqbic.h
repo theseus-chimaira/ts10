@@ -144,3 +144,8 @@ struct cqDevice {
 	MAP_IO   *ioMap[IO_NREGS];
 	MAP_IO   *ioList;
 };
+
+/* CQBIC access functions implemented by ka650_qba.c. */
+void cq_ResetAll(CQ_DEVICE *);
+uint32 cq_ReadIO(CQ_DEVICE *, uint32, uint32);
+void cq_WriteIO(CQ_DEVICE *, uint32, uint32, uint32);

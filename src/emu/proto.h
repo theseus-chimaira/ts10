@@ -97,6 +97,7 @@ char  *NowTime(cchar *);
 void  Printf(cchar *, ...);
 char  *StrChar(char *, char);
 int32 GetSwitches(char *, uint32 *, uint32 *, uint32 *);
+uint32 Parity(uint32, uint32);
 
 #ifdef DEBUG
 // Debugging Facility - emu/debug.c
@@ -111,6 +112,7 @@ int     CmdTrace(void *, int, char **);
 int     CmdAsm(void *, int, char **);
 int     CmdDisasm(void *, int, char **);
 int     CmdHistory(void *, int, char **);
+void    DumpHistory(void);
 int     CmdBreak(void *, int, char **);
 int     CmdNoBreak(void *, int, char **);
 int     OpenDebug(char *);

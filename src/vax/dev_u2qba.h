@@ -107,3 +107,12 @@ struct u2qba_Device {
 	uint16      ipcReg[QBA_N_IPCR];
 	uint32      mapRegs[QBA_N_MAP];
 };
+
+/* Q22 bus access functions implemented by ka630_qba.c. */
+int32 u2qba_ReadMAP(QBA_DEVICE *, uint32);
+void u2qba_WriteMAP(QBA_DEVICE *, uint32, uint32);
+uint32 u2qba_ReadMEM(void *, uint32, uint32);
+void u2qba_WriteMEM(void *, uint32, uint32, uint32);
+int qba_ReadIO(QBA_DEVICE *, uint32, uint16 *, uint32);
+int qba_WriteIO(QBA_DEVICE *, uint32, uint32, uint32);
+void qba_ResetAll(QBA_DEVICE *);

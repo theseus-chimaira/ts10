@@ -62,9 +62,11 @@
 //   Q22 Memory Space  - 30000000-3003FFFF (4 MB Memory Space)
 
 #include "vax/defs.h"
-#include "dev/uba/dec/defs.h"
+#include "vax/dev_u2qba.h"
 #include "vax/ka630.h"
 #include "vax/mtpr.h"
+
+void vax_ConsoleInit2(VAX_CONSOLE *, UQ_CALL *);
 
 // **********************************************************
 // ***************** Privileged Registers *******************
@@ -290,7 +292,8 @@ void ka630_WriteRegister(register VAX_CPU *vax, int32 pReg, int32 data)
 {
 	switch (pReg) {
 		case PR_KSP: // Kernel Stack Pointer
-			((PSL & PSL_IS) ? KSP : SP) = data;
+			if (PSL & PSL_IS) KSP = data;
+			else SP = data;
 			break;
 
 		case PR_ESP: // Executive Stack Pointer
@@ -300,7 +303,8 @@ void ka630_WriteRegister(register VAX_CPU *vax, int32 pReg, int32 data)
 			break;
 
 		case PR_ISP: // Interrupt Stack Pointer
-			((PSL & PSL_IS) ? SP : ISP) = data;
+			if (PSL & PSL_IS) SP = data;
+			else ISP = data;
 			break;
 
 		case PR_P0BR:
