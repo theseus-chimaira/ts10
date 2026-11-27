@@ -102,6 +102,7 @@ uint32 Parity(uint32, uint32);
 #ifdef DEBUG
 // Debugging Facility - emu/debug.c
 int     dbg_Check(int);
+DBG_BREAK *dbg_CheckBreak(DBG_BRKSYS *, uint32, uint32);
 void    dbg_SetMode(int);
 void    dbg_ClearMode(int);
 int     dbg_GetMode(void);

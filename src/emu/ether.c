@@ -52,7 +52,7 @@ char *eth_FormatAddress(ETH_MAC *mac, char *str)
 	uint8 *m = (uint8 *)mac;
 
 	sprintf(p, "%02X:%02X:%02X:%02X:%02X:%02X",
-		m[0], m[1], m[2], m[3], m[4], m[5], m[6]);
+		m[0], m[1], m[2], m[3], m[4], m[5]);
 
 	return p;
 }

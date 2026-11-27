@@ -1,6 +1,6 @@
 CC = gcc
 LD = gcc
-CFLAGS = -g -O3 -c -DHAVE_SIGACTION -DDEBUG
+CFLAGS = -g -O3 -c -DHAVE_SIGACTION -DDEBUG -fcommon
 #CFLAGS = -g -O3 -c
 #CFLAGS = -g -pg -O3 -c
 P10FLAGS = -DOPT_XADR #-DIDLE

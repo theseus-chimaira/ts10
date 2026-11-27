@@ -11,7 +11,9 @@
 #undef __bswap_32
 #undef __bswap_64
 
+#if defined(__i386__) || defined(__x86_64__)
 #define USE_ASM_BYTESWAP
+#endif
 #ifdef USE_ASM_BYTESWAP
 
 static __inline__ uint16 __bswap_16(uint16 x)

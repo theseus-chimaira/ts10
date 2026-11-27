@@ -29,7 +29,9 @@
 
 #ifdef HAVE_SIGACTION
 #include <unistd.h>
+#if defined(HAVE_STROPTS_H)
 #include <stropts.h>
+#endif
 #endif /* HAVE_SIGACTION */
 
 #include "emu/defs.h"
@@ -80,7 +82,7 @@ void emu_BadMemory(int s)
 {
 	ts10_StopTimer();
 
-#if defined(HAVE_SIGACTION) && !defined(linux)
+#if defined(HAVE_SIGACTION) && defined(I_SETSIG)
 	if (ioctl(STDIN_FILENO, I_SETSIG, 0) < 0) {
 		perror("IOCTL I_SETSIG");
 	}

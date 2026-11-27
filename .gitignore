@@ -28,6 +28,7 @@
 *.dylib
 
 # Executables
+/src/ts10
 *.exe
 *.out
 *.app

@@ -55,3 +55,5 @@ struct EtherType {
 
 struct EtherDevice {
 };
+
+char *eth_FormatAddress(ETH_MAC *mac, char *str);

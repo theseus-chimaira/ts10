@@ -135,7 +135,7 @@ SOCKET *sock_Open(char *sockName, int newPort, int mode)
 
 			// Now set I/O async for socket stream.
 			flags = fcntl(newSocket, F_GETFL, 0);
-			fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+			fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 			fcntl(newSocket, F_SETOWN, getpid());
 
 			flags = SCK_STDIO;
@@ -183,7 +183,7 @@ SOCKET *sock_Open(char *sockName, int newPort, int mode)
 
 			// Now set I/O async for TUN/TAP stream.
 			flags = fcntl(newSocket, F_GETFL, 0);
-			fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+			fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 			fcntl(newSocket, F_SETOWN, getpid());
 
 			// Set flags for Ethernet packets.
@@ -200,7 +200,7 @@ SOCKET *sock_Open(char *sockName, int newPort, int mode)
 
 			// Now set I/O async for socket stream.
 			flags = fcntl(newSocket, F_GETFL, 0);
-			fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+			fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 			fcntl(newSocket, F_SETOWN, getpid());
 			setsockopt(newSocket, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on));
 
@@ -332,7 +332,7 @@ SOCKET *sock_Accept(SOCKET *srvSocket)
 
 	// Now set I/O async for socket stream.
 	flags = fcntl(newSocket, F_GETFL, 0);
-	fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+	fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 	fcntl(newSocket, F_SETOWN, getpid());
 	FD_SET(newSocket, &fdsRead);
 

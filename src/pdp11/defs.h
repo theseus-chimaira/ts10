@@ -324,9 +324,11 @@
 // General Register Defintions
 
 // Working Registers (Signed/Unsigned Word/Byte)
-#define REGW(rn)     (int16)p11->wkRegs[rn]
+// Signed and unsigned corresponding types may alias the same word.
+// Use real lvalues: register writes must update the stored 16-bit word.
+#define REGW(rn)     (*(int16 *)&p11->wkRegs[(rn)])
 #define REGB(rn)     *((int8 *)(&p11->wkRegs[rn]))
-#define UREGW(rn)    (uint16)p11->wkRegs[rn]
+#define UREGW(rn)    (p11->wkRegs[(rn)])
 #define UREGB(rn)    *((uint8 *)(&p11->wkRegs[rn]))
 
 #define GPREG(rn,rs) p11->gpRegs[rn][rs] // General Purpose Registers

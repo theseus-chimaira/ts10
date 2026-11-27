@@ -232,7 +232,7 @@ static int36 s2;
 
 static int18 ext_Offset; // Offset Register
 
-static int dataMode;
+static int ext_dataMode;
 
 extern int30 (*KX10_CalcEffAddr)(int30, int30, int);
 
@@ -565,7 +565,7 @@ int p10_extOpcode_EDIT(void)
 	rc = -1;
 	while (rc < 0) {
 		ext_pfFlags = 0;
-		b1 = p10_vRead(VMA(*ac0), dataMode);
+		b1 = p10_vRead(VMA(*ac0), ext_dataMode);
 		ppi = EDIT_PBYTEN(*ac0);
 		pat = EDIT_PBYTE(b1, ppi);
 
@@ -609,7 +609,7 @@ int p10_extOpcode_EDIT(void)
 					case 2:
 					case 3:
 						if ((ext_Flags & STR_FLG_SIGN) == 0) {
-							f1 = p10_vRead(VMA(e0 + 1), dataMode);
+							f1 = p10_vRead(VMA(e0 + 1), ext_dataMode);
 							if (f1 == 0)
 								break;
 							tblEntry = f1;
@@ -629,8 +629,8 @@ int p10_extOpcode_EDIT(void)
 						ext_Flags |= STR_FLG_NZERO;
 						if ((ext_Flags & STR_FLG_SIGN) == 0) {
 							ext_Flags |= STR_FLG_SIGN;
-							f2 = p10_vRead(VMA(e0 + 2), dataMode);
-							p10_vWrite(*ac3, *ac4, dataMode);
+							f2 = p10_vRead(VMA(e0 + 2), ext_dataMode);
+							p10_vWrite(*ac3, *ac4, ext_dataMode);
 							if (f2) {
 								ext_pfFlags |= EXT_EDDST;
 								ext_IncStoreByte(ac4, f2);
@@ -656,8 +656,8 @@ int p10_extOpcode_EDIT(void)
 #endif /* DEBUG */
 				if ((ext_Flags & STR_FLG_SIGN) == 0) {
 					ext_Flags |= STR_FLG_SIGN;
-					p10_vWrite(*ac3, *ac4, dataMode);
-					f2 = p10_vRead(e0+2, dataMode);
+					p10_vWrite(*ac3, *ac4, ext_dataMode);
+					f2 = p10_vRead(e0+2, ext_dataMode);
 					if (f2) {
 						ext_pfFlags |= EXT_EDDST;
 						ext_IncStoreByte(ac4, f2);
@@ -682,8 +682,8 @@ int p10_extOpcode_EDIT(void)
 					dbg_Printf("EDIT: EXCHMD - Opcode %03llo at PC %06llo (%lld)\n",
 						pat, VMA(*ac0), ppi);
 #endif /* DEBUG */
-				f2 = p10_vRead(*ac3, dataMode);
-				p10_vWrite(*ac3, *ac4, dataMode);
+				f2 = p10_vRead(*ac3, ext_dataMode);
+				p10_vWrite(*ac3, *ac4, ext_dataMode);
 				*ac4 = f2;
 				break;
 
@@ -702,9 +702,9 @@ int p10_extOpcode_EDIT(void)
 						pat, VMA(*ac0), ppi);
 #endif /* DEBUG */
 				if (ext_Flags & STR_FLG_SIGN)
-					f1 = p10_vRead(e0 + (pat & EDIT_NUM_MASK) + 1, dataMode);
+					f1 = p10_vRead(e0 + (pat & EDIT_NUM_MASK) + 1, ext_dataMode);
 				else {
-					f1 = p10_vRead(e0 + 1, dataMode);
+					f1 = p10_vRead(e0 + 1, ext_dataMode);
 					if (f1 == 0)
 						break;
 				}
@@ -973,7 +973,7 @@ int p10_extOpcode_CVTBD(void)
 		// Check string length for smaller binary integer than expected.
 		if ((nDigits < (*ac3 & STR_LEN_MASK)) && (*ac3 & STR_FLG_LEAD)) {
 			// Fill leading spaces in left of string now.
-			f1 = p10_vRead(RH(eAddr + 1), dataMode);
+			f1 = p10_vRead(RH(eAddr + 1), ext_dataMode);
 			ext_pfFlags |= EXT_EDDST;
 			ext_FillSpace(ac3, ac4, f1, (*ac3 & STR_LEN_MASK) - nDigits);
 		} else {
@@ -1028,7 +1028,7 @@ int p10_extOpcode_CVTBD(void)
 			digit = (digit + ext_Offset) & WORD36_ONES;
 		} else {
 			// CVTBDT Instruction - Translation Table
-			f1 = p10_vRead(e1 + digit, dataMode);
+			f1 = p10_vRead(e1 + digit, ext_dataMode);
 			digit = (((nDigits == 1) && (*ac3 & STR_FLG_LEAD)) ? f1 >> 18 : f1)
 				& WORD18_ONES;
 		}
@@ -1071,7 +1071,7 @@ int p10_extOpcode_MOVS(void)
 	if (*ac3 & STR_MBZ)
 		return EXT_MUUO;
 
-	f1 = p10_vRead(RH(e0 + 1), dataMode);
+	f1 = p10_vRead(RH(e0 + 1), ext_dataMode);
 	f1 &= WORD36_ONES;
 
 #ifdef DEBUG
@@ -1181,13 +1181,13 @@ void p10_Opcode_EXTEND(void)
 {
 	int rc;
 
-	dataMode = p10_CheckPXCT(PXCT_DATA);
+	ext_dataMode = p10_CheckPXCT(PXCT_DATA);
 	if (xsrc_dataMode = p10_CheckPXCT(PXCT_XSRC))
 		xsrc_eaMode = p10_CheckPXCT(PXCT_EA);
 	if (xdst_dataMode = p10_CheckPXCT(PXCT_XDST))
 		xdst_eaMode = p10_CheckPXCT(PXCT_EA);
 
-	ext_Inst = p10_vRead(eAddr, dataMode);
+	ext_Inst = p10_vRead(eAddr, ext_dataMode);
 
 #ifdef DEBUG
 	if (dbg_Check(DBG_TRACE))
