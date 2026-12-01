@@ -39,3 +39,6 @@
 # Debug files
 *.dSYM/
 *.su
+
+# Generated host dump utility
+/src/tools/dump10
