@@ -45,6 +45,8 @@
 #include "vax/ka650.h"
 #include "vax/mtpr.h"
 
+void vax_ConsoleInit2(VAX_CONSOLE *, UQ_CALL *);
+
 #define KA650_KEY     "KA650" // Device Type Name
 #define KA650_NAME    "MicroVAX III Emulator"
 

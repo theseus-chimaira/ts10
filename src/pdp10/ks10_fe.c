@@ -34,7 +34,6 @@
 #ifdef HAVE_SIGACTION
 #include <sys/file.h>
 #include <unistd.h>
-#include <stropts.h>
 #include <signal.h>
 #endif /* HAVE_SIGACTION */
 

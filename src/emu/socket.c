@@ -135,7 +135,7 @@ SOCKET *sock_Open(char *sockName, int newPort, int mode)
 
 			// Now set I/O async for socket stream.
 			flags = fcntl(newSocket, F_GETFL, 0);
-			fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+			fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 			fcntl(newSocket, F_SETOWN, getpid());
 
 			flags = SCK_STDIO;
@@ -183,7 +183,7 @@ SOCKET *sock_Open(char *sockName, int newPort, int mode)
 
 			// Now set I/O async for TUN/TAP stream.
 			flags = fcntl(newSocket, F_GETFL, 0);
-			fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+			fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 			fcntl(newSocket, F_SETOWN, getpid());
 
 			// Set flags for Ethernet packets.
@@ -200,7 +200,7 @@ SOCKET *sock_Open(char *sockName, int newPort, int mode)
 
 			// Now set I/O async for socket stream.
 			flags = fcntl(newSocket, F_GETFL, 0);
-			fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+			fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 			fcntl(newSocket, F_SETOWN, getpid());
 			setsockopt(newSocket, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on));
 
@@ -254,11 +254,16 @@ int sock_Close(SOCKET *Socket)
 	SOCKET *srvSocket = Socket->Server;
 	int oldSocket     = Socket->idSocket;
 
+	if (!(Socket->Flags & SCK_OPENED))
+		return NET_NOTVALID;
+
 	if (Socket->Flags & SCK_SOCKET)
 		shutdown(oldSocket, SHUT_RDWR);
 	FD_CLR(oldSocket, &fdsRead);
 	FD_CLR(oldSocket, &fdsWrite);
-	close(oldSocket);
+	// File slots borrow descriptors owned by their caller (e.g. FILE *).
+	if (!(Socket->Flags & (SCK_FILE | SCK_STDIO)))
+		close(oldSocket);
 
 	// Free a string of socket name.
 	if (Socket->Name)
@@ -270,6 +275,7 @@ int sock_Close(SOCKET *Socket)
 
 	// Clear all slot.
 	memset(Socket, 0, sizeof(SOCKET));
+	return NET_OK;
 }
 
 void sock_CloseAll(char *outReason)
@@ -278,7 +284,7 @@ void sock_CloseAll(char *outReason)
 
 	for (idx = 0; idx < NET_MAXSOCKETS; idx++) {
 		if ((Sockets[idx].Flags & SCK_OPENED) &&
-		    ((Sockets[idx].Flags & SCK_STDIO) == 0)) {
+		    ((Sockets[idx].Flags & (SCK_STDIO | SCK_FILE)) == 0)) {
 				if ((Sockets[idx].Flags & SCK_SERVER) == 0)
 					sock_Send(Sockets[idx].idSocket, outReason, 0);
 				sock_Close(&Sockets[idx]);
@@ -326,7 +332,7 @@ SOCKET *sock_Accept(SOCKET *srvSocket)
 
 	// Now set I/O async for socket stream.
 	flags = fcntl(newSocket, F_GETFL, 0);
-	fcntl(newSocket, F_SETFL, flags | FASYNC|FNDELAY);
+	fcntl(newSocket, F_SETFL, flags | FASYNC|O_NONBLOCK);
 	fcntl(newSocket, F_SETOWN, getpid());
 	FD_SET(newSocket, &fdsRead);
 

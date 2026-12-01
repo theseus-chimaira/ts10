@@ -97,10 +97,12 @@ char  *NowTime(cchar *);
 void  Printf(cchar *, ...);
 char  *StrChar(char *, char);
 int32 GetSwitches(char *, uint32 *, uint32 *, uint32 *);
+uint32 Parity(uint32, uint32);
 
 #ifdef DEBUG
 // Debugging Facility - emu/debug.c
 int     dbg_Check(int);
+DBG_BREAK *dbg_CheckBreak(DBG_BRKSYS *, uint32, uint32);
 void    dbg_SetMode(int);
 void    dbg_ClearMode(int);
 int     dbg_GetMode(void);
@@ -111,6 +113,7 @@ int     CmdTrace(void *, int, char **);
 int     CmdAsm(void *, int, char **);
 int     CmdDisasm(void *, int, char **);
 int     CmdHistory(void *, int, char **);
+void    DumpHistory(void);
 int     CmdBreak(void *, int, char **);
 int     CmdNoBreak(void *, int, char **);
 int     OpenDebug(char *);

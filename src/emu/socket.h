@@ -46,7 +46,6 @@
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netdb.h>
-#include <stropts.h>
 #include <errno.h>
 
 // TUN/TAP connections
