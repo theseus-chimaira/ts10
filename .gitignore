@@ -42,3 +42,13 @@
 
 # Generated host dump utility
 /src/tools/dump10
+
+# Additional generated build/test output (v1)
+/src/tools/vtape.o
+__pycache__/
+*.pyc
+
+# Editor backup output
+*~
+*.orig
+*.rej
