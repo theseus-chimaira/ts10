@@ -65,8 +65,6 @@ static char telnetInit[] =
 	255, 253,   0, // IAC DO BINARY
 };
 
-static int (*fncExecute[])(DTE_DEVICE *);
-
 #ifdef DEBUG
 static char *fncNames[] =
 {
