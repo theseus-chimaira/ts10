@@ -661,7 +661,8 @@ void p10_Opcode_IBP(void)
 				adjByte += bpWord;
 			}
 			PTR += adjWord;
-			Pos = (36 - (adjByte * Size)) + ((36 - Pos) % Size);
+			// Preserve the byte phase: KS10 ADJBP computes 36 - (R*S + A).
+			Pos = (36 - (adjByte * Size)) - ((36 - Pos) % Size);
 
 			/* Replaced position field in a pointer */
 			AR = (AR & ~(BP_POS|BP_LADDR))

@@ -66,7 +66,7 @@ inline void p10_spAdd(int36 *ac, int36 e)
 			FLAGS |= FLG_TRAP1|FLG_AROV|FLG_CRY0;
 	} else if (!((*ac | e) & WORD36_SIGN)) {
 		if (r & WORD36_SIGN)
-			FLAGS |= FLG_TRAP1|FLG_AROV;		
+			FLAGS |= FLG_TRAP1|FLG_AROV|FLG_CRY1;
 	} else {
 		if (!(r & WORD36_SIGN))
 			FLAGS |= FLG_CRY0|FLG_CRY1;
@@ -108,7 +108,7 @@ inline void p10_spSubtract(int36 *ac, int36 e)
 			FLAGS |= FLG_TRAP1|FLG_AROV|FLG_CRY0;
 	} else if (!((*ac | ~e) & WORD36_SIGN)) {
 		if (r & WORD36_SIGN)
-			FLAGS |= FLG_TRAP1|FLG_AROV|FLG_CRY0;		
+			FLAGS |= FLG_TRAP1|FLG_AROV|FLG_CRY1;
 	} else {
 		if (!(r & WORD36_SIGN))
 			FLAGS |= FLG_CRY0|FLG_CRY1;
